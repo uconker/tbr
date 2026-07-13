@@ -5,12 +5,12 @@ import { T, displayFont, bodyFont } from "../theme.js";
 export default function LoginScreen({ onLogin }) {
   return (
     <div
+      className="tbr-login"
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
         gap: 28,
         padding: 24,
       }}

@@ -152,10 +152,14 @@ export default function App() {
   }
 
   return (
-    <div style={{ background: T.void, color: T.text, fontFamily: bodyFont, minHeight: "100vh", position: "relative" }}>
+    <div className="tbr-shell" style={{ background: T.void, color: T.text, fontFamily: bodyFont, position: "relative" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
         * { box-sizing: border-box; }
+        .tbr-shell { min-height: 100vh; }
+        .tbr-shell { min-height: 100dvh; }
+        .tbr-login { height: 100vh; }
+        .tbr-login { height: 100dvh; }
       `}</style>
 
       {!session ? (
