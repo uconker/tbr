@@ -92,7 +92,7 @@ export default function SettingsForm({ myProfile, mode, onSave, onCancel }) {
       </div>
 
       <label style={labelStyle}>Line color</label>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 26 }}>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12, alignItems: "center" }}>
         {COLOR_CHOICES.map((c) => (
           <button
             key={c}
@@ -108,6 +108,44 @@ export default function SettingsForm({ myProfile, mode, onSave, onCancel }) {
             }}
           />
         ))}
+
+        {/* Full palette — opens the device's native color picker (works on mobile too) */}
+        <label
+          title="Pick any color"
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: "50%",
+            cursor: "pointer",
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: !COLOR_CHOICES.includes(lineColor) ? lineColor : T.surface2,
+            border: !COLOR_CHOICES.includes(lineColor) ? `3px solid ${T.text}` : `1px dashed ${T.hair}`,
+            boxShadow: !COLOR_CHOICES.includes(lineColor) ? `0 0 0 2px ${T.void}` : "none",
+            fontSize: 15,
+            color: T.faint,
+          }}
+        >
+          {COLOR_CHOICES.includes(lineColor) ? "+" : ""}
+          <input
+            type="color"
+            value={lineColor}
+            onChange={(e) => setLineColor(e.target.value)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: 0,
+              cursor: "pointer",
+              width: "100%",
+              height: "100%",
+            }}
+          />
+        </label>
+      </div>
+      <div style={{ fontSize: 11.5, color: T.faint, marginBottom: 26 }}>
+        Tap the dashed circle for any color, or pick a preset above
       </div>
 
       <div style={{ display: "flex", gap: 10 }}>
