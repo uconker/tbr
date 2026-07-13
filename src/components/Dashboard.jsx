@@ -1,7 +1,18 @@
 import React from "react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceArea } from "recharts";
 import { LogOut, Settings, Camera } from "lucide-react";
 import { T, displayFont, monoFont, bodyFont, STATUS_COLOR, MEASUREMENTS, COLOR_CHOICES } from "../theme.js";
+
+// Standard BMI category ranges, shown as a soft background tint only —
+// deliberately unlabeled since BMI is a rough proxy, not a real diagnosis.
+// Colors are kept distinct from the bulk/cut/maintain status ring palette
+// used on the same chart, to avoid the two meanings blurring together.
+const BMI_BANDS = [
+  { y1: 0, y2: 18.5, color: "#5b8def" },   // underweight
+  { y1: 18.5, y2: 25, color: "#4fd18f" },  // normal
+  { y1: 25, y2: 30, color: "#f2b84b" },    // overweight
+  { y1: 30, y2: 60, color: "#f2665c" },    // obese
+];
 
 function CollarDot({ cx, cy, payload, dataKey, userColor, onSelect, userId, unit, valueLabel }) {
   if (cx == null || cy == null || payload[dataKey] == null) return null;
@@ -181,6 +192,10 @@ export default function Dashboard({
           <ResponsiveContainer width="100%" height={280}>
             <LineChart data={data} margin={{ top: 6, right: 20, left: -14, bottom: 0 }}>
               <CartesianGrid stroke={T.hair} strokeDasharray="2 4" vertical={false} />
+              {metric === "bmi" &&
+                BMI_BANDS.map((b, i) => (
+                  <ReferenceArea key={i} y1={b.y1} y2={b.y2} fill={b.color} fillOpacity={0.09} stroke="none" ifOverflow="hidden" />
+                ))}
               <XAxis dataKey="dateLabel" tick={{ fill: T.faint, fontSize: 11.5, fontFamily: monoFont }} axisLine={{ stroke: T.hair }} tickLine={false} />
               <YAxis tick={{ fill: T.faint, fontSize: 11.5, fontFamily: monoFont }} axisLine={false} tickLine={false} width={34} domain={["auto", "auto"]} />
               <Tooltip
