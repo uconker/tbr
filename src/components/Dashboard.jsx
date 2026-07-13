@@ -1,6 +1,6 @@
 import React from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { LogOut, Settings } from "lucide-react";
+import { LogOut, Settings, Camera } from "lucide-react";
 import { T, displayFont, monoFont, bodyFont, STATUS_COLOR, MEASUREMENTS, COLOR_CHOICES } from "../theme.js";
 
 function CollarDot({ cx, cy, payload, dataKey, userColor, onSelect, userId, unit, valueLabel }) {
@@ -26,6 +26,12 @@ function CollarDot({ cx, cy, payload, dataKey, userColor, onSelect, userId, unit
     >
       <circle cx={cx} cy={cy} r={7} fill={T.void} stroke={ringColor} strokeWidth={2.5} />
       <circle cx={cx} cy={cy} r={3.2} fill={userColor} />
+      {payload[`${userId}_photo`] && (
+        <>
+          <circle cx={cx + 7} cy={cy - 7} r={5.5} fill={T.surface} stroke={T.hair} strokeWidth={1} />
+          <Camera x={cx + 3} y={cy - 11} width={8} height={8} color={T.chrome} strokeWidth={2.5} />
+        </>
+      )}
     </g>
   );
 }
