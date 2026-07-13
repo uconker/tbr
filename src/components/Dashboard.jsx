@@ -59,7 +59,14 @@ export default function Dashboard({
   const colorFor = (p, i) => p.line_color || COLOR_CHOICES[i % COLOR_CHOICES.length];
 
   return (
-    <div style={{ padding: "22px 20px 32px", maxWidth: 720, margin: "0 auto" }}>
+    <div
+      style={{
+        padding: "22px 20px 32px",
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + 22px)",
+        maxWidth: 720,
+        margin: "0 auto",
+      }}
+    >
       {/* Top bar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 10 }}>
         <div style={{ fontFamily: displayFont, fontWeight: 700, fontSize: 20, letterSpacing: "-0.01em" }}>

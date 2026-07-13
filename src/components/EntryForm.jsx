@@ -53,7 +53,14 @@ export default function EntryForm({ myProfile, onSave, onCancel }) {
   }
 
   return (
-    <div style={{ padding: "22px 20px 32px", maxWidth: 480, margin: "0 auto" }}>
+    <div
+      style={{
+        padding: "22px 20px 32px",
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + 22px)",
+        maxWidth: 480,
+        margin: "0 auto",
+      }}
+    >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 22 }}>
         <div style={{ fontFamily: displayFont, fontWeight: 700, fontSize: 18 }}>Log today</div>
         <button onClick={onCancel} style={{ background: "none", border: "none", color: T.faint, cursor: "pointer" }}>

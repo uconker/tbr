@@ -40,7 +40,14 @@ export default function SettingsForm({ myProfile, mode, onSave, onCancel }) {
   }
 
   return (
-    <div style={{ padding: "22px 20px 32px", maxWidth: 420, margin: "0 auto" }}>
+    <div
+      style={{
+        padding: "22px 20px 32px",
+        paddingTop: "calc(env(safe-area-inset-top, 0px) + 22px)",
+        maxWidth: 420,
+        margin: "0 auto",
+      }}
+    >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
         <div style={{ fontFamily: displayFont, fontWeight: 700, fontSize: 18 }}>
           {isOnboarding ? "One quick thing" : "Settings"}
